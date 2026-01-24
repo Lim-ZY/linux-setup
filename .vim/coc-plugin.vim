@@ -25,4 +25,4 @@ else
   inoremap <silent><expr> <c-@> coc#refresh()
 endif
 
-let g:coc_global_extensions = ['coc-json', 'coc-tsserver', 'coc-html', 'coc-css', 'coc-go', 'coc-java']
+let g:coc_global_extensions = ['coc-json', 'coc-tsserver', 'coc-html', 'coc-css', 'coc-go', 'coc-java', 'coc-clangd', 'coc-rust-analyzer']
