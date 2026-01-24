@@ -120,6 +120,10 @@ mkcd()
 {
     mkdir "$1" && cd "$1";
 }
+mkcdcs()
+{
+    mkdir "$1" && cp ~/cs3211/Makefile "$1" && cd "$1" && touch "$1.cpp";
+}
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
