@@ -9,6 +9,9 @@
   * Move windows: `mainMod` + `SHIFT` + vim `hjkl`
   * Resize windows: `mainMod` + `ALT` + vim `hjkl`
   * Swap window position: `mainMod` + `SHIFT` + `j`
+  * Group windows like tabs: `mainMod` + `G`
+    * Lock group: `mainMod` + `ALT` + `G`
+    * Switch tabs: `ALT` + `TAB`
 * Fonts: JetBrains Mono, JetBrainsMono Nerd Font
 * Bar: [waybar](https://github.com/alexays/waybar)
   * Change name of `interface` under `"network"` in `.config/waybar/config` accordingly
