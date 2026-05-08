@@ -22,5 +22,5 @@
 
 # Additional Configuration:
 1. Mount Windows NTFS partition permanently
-  * Install `ntfs-3g`
-  * Use `/etc/fstab` to mount partition permanently to a directory in Linux
+   * Install `ntfs-3g`
+   * Use `/etc/fstab` to mount partition permanently to a directory in Linux
