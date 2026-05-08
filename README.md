@@ -6,6 +6,8 @@
   * Kill Applications: `mainMod` + `Q`
   * Float window: `mainMod` + `F`
   * Move focus: `mainMod` + vim `hjkl`
+  * Move windows: `mainMod` + `SHIFT` + vim `hjkl`
+  * Resize windows: `mainMod` + `ALT` + vim `hjkl`
   * Swap window position: `mainMod` + `SHIFT` + `j`
 * Fonts: JetBrains Mono, JetBrainsMono Nerd Font
 * Bar: [waybar](https://github.com/alexays/waybar)
