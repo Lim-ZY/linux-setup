@@ -2,7 +2,7 @@
 * Hyprland config
   * Changed scale of primary monitor (to 1.25)
   * Added refresh waybar keybind (`mainMod` + `B`)
-  * Access terminal: `mainMod` + `SPACE`
+  * Start terminal: `mainMod` + `SPACE`
   * Kill Applications: `mainMod` + `Q`
   * Float window: `mainMod` + `F`
   * Move focus: `mainMod` + vim `hjkl`
@@ -16,4 +16,11 @@
   * Fix scaling issue: Go to `about:config` and adjust `layout.css.devPixelsPerPx` to 1.1
 * Notifications: dunst
 * Launcher: hyprlauncher
+* Wallpaper: hyprpaper
+  * Standardised wallpaper for all displays
 * Clipboard: cliphist
+
+# Additional Configuration:
+1. Mount Windows NTFS partition permanently
+  * Install `ntfs-3g`
+  * Use `/etc/fstab` to mount partition permanently to a directory in Linux
