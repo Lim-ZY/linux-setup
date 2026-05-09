@@ -12,7 +12,8 @@
   * Group windows like tabs: `mainMod` + `G`
     * Lock group: `mainMod` + `ALT` + `G`
     * Switch tabs: `ALT` + `TAB`
-* Fonts: JetBrains Mono, JetBrainsMono Nerd Font
+* Fonts: JetBrains Mono, JetBrainsMono Nerd Font, noto-fonts-cjk
+* Chinese Input: Install `fcitx5-im`, `fcitx5-chinese-addons`, `fcitx5-pinyin-zhwiki`, `fcitx5-nord (github repo)`
 * Bar: [waybar](https://github.com/alexays/waybar)
   * Change name of `interface` under `"network"` in `.config/waybar/config` accordingly
 * IDE: vim

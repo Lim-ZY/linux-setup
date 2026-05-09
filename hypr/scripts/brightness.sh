@@ -2,9 +2,9 @@
 
 # Adjust brightness based on the argument passed
 if [[ "$1" == "up" ]]; then
-    brightnessctl -e4 -n2 -q set 5%+
+    brightnessctl -n2 -q set 5%+
 elif [[ "$1" == "down" ]]; then
-    brightnessctl -e4 -n2 -q set 5%-
+    brightnessctl -n2 -q set 5%-
 else
     echo "Usage: $0 {up|down}"
     exit 1
