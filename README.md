@@ -12,6 +12,10 @@
   * Group windows like tabs: `mainMod` + `G`
     * Lock group: `mainMod` + `ALT` + `G`
     * Switch tabs: `ALT` + `TAB`
+  * Screenshot
+    * Monitor: `mainMod` + `PRINT`
+    * Region: `mainMod` + `SHIFT` + `PRINT`
+    * Window: `PRINT`
 * Fonts: JetBrains Mono, JetBrainsMono Nerd Font, noto-fonts-cjk
 * Chinese Input: Install `fcitx5-im`, `fcitx5-chinese-addons`, `fcitx5-pinyin-zhwiki`, `fcitx5-nord (github repo)`
 * Bar: [waybar](https://github.com/alexays/waybar)
@@ -25,6 +29,7 @@
 * Wallpaper: hyprpaper
   * Standardised wallpaper for all displays
 * Clipboard: cliphist
+* Screenshot: hyprshot
 
 # Additional Configuration:
 1. Mount Windows NTFS partition permanently
