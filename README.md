@@ -16,6 +16,7 @@
     * Monitor: `mainMod` + `PRINT`
     * Region: `mainMod` + `SHIFT` + `PRINT`
     * Window: `PRINT`
+  * Lock Screen: `mainMod` + `END`
 * Fonts: JetBrains Mono, JetBrainsMono Nerd Font, noto-fonts-cjk
 * Chinese Input: Install `fcitx5-im`, `fcitx5-chinese-addons`, `fcitx5-pinyin-zhwiki`, `fcitx5-nord (github repo)`
 * Bar: [waybar](https://github.com/alexays/waybar)
