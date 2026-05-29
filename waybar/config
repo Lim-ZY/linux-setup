@@ -7,11 +7,9 @@
     "modules-left": [
         "hyprland/workspaces",
         "custom/separator",
-        "niri/language",
-        "custom/separator",
         "custom/dunst",
         "custom/separator",
-	"hyprland/window"
+	      "hyprland/window"
     ],
 
     "modules-center": [
@@ -25,7 +23,7 @@
         "custom/separator",
         "battery",
         "custom/separator",
-	"group/hardware",
+	      "group/hardware",
         "custom/separator",
         "network",
         "custom/separator",
@@ -43,9 +41,9 @@
             "service": "󰒓",
             "media": "󰎈"
         },
-	"persistent-workspaces": {
-	    "*": [1, 2]
-	}
+	      "persistent-workspaces": {
+	          "*": [1, 2]
+	      }
     },
 
     "hyprland/window": {
@@ -181,10 +179,10 @@
 
     "pulseaudio": {
         "format": "{volume}% {icon}",
-        "format-bluetooth": "{volume}% {icon} {format_source}",
-        "format-bluetooth-muted": " {icon} {format_source}",
+        "format-bluetooth": "{volume}%  {format_source}",
+        "format-bluetooth-muted": " {format_source}",
         "format-muted": " {format_source} ",
-        "format-source": "{volume}% ",
+        "format-source": "{volume}% 󰍬",
         "format-source-muted": "",
         "format-icons": {
             "headphone": "",

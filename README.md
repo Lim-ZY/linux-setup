@@ -31,6 +31,7 @@
   * Standardised wallpaper for all displays
 * Clipboard: cliphist
 * Screenshot: hyprshot
+* Bluetooth Manager: blueman
 
 # Additional Configuration:
 1. Mount Windows NTFS partition permanently
