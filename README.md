@@ -21,7 +21,7 @@
 * Chinese Input: Install `fcitx5-im`, `fcitx5-chinese-addons`, `fcitx5-pinyin-zhwiki`, `fcitx5-nord (github repo)`
 * Bar: [waybar](https://github.com/alexays/waybar)
   * Change name of `interface` under `"network"` in `.config/waybar/config` accordingly
-* IDE: vim
+* IDE: Neovim and vim
   * Place `.vim` and `.vimrc` in home folder
 * Browser: firefox
   * Fix scaling issue: Go to `about:config` and adjust `layout.css.devPixelsPerPx` to 1.1
@@ -32,8 +32,11 @@
 * Clipboard: cliphist
 * Screenshot: hyprshot
 * Bluetooth Manager: blueman
+* Backup: timeshift
+* Authentication agent: hyprpolkitagent
 
 # Additional Configuration:
 1. Mount Windows NTFS partition permanently
    * Install `ntfs-3g`
    * Use `/etc/fstab` to mount partition permanently to a directory in Linux
+2. Use `Timeshift` to backup system configurations to external drive
