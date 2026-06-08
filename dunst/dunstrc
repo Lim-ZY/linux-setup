@@ -218,3 +218,7 @@
     foreground = "#f38ba8"
     frame_color = "#f38ba8"
     timeout = 0
+
+[telegram_spam_control]
+    appname = "Telegram Desktop"
+    set_stack_tag = "telegram"
