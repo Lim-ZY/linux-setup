@@ -35,7 +35,7 @@ echo "🔍 Checking specific files for changes..."
 DRY_RUN_OUTPUT=$(rsync -avcnO --files-from="$FILE_LIST" "$SOURCE_DIR/" "$DEST_GIT_DIR/")
 
 # Extract just the file list by filtering out the rsync verbose headers/footers
-FILES_TO_SYNC=$(echo "$DRY_RUN_OUTPUT" | grep -vE "^sending incremental file list|^sent .* bytes|^total size is .*|^$")
+FILES_TO_SYNC=$(echo "$DRY_RUN_OUTPUT" | grep -vE "^sending incremental file list|^building file list|^sent .* bytes|^total size is .*|^$" || true)
 
 if [ -z "$FILES_TO_SYNC" ]; then
     echo "✅ No changed files found in the target list. Source and destination are already in sync."
@@ -95,14 +95,14 @@ fi
 echo -e "\n Current Git Status:"
 git status
 
-read -p "❓ Proceed with staging and committing these changes? (y/N): " GIT_CONFIRM
+read -p "\n❓ Proceed with staging and committing these changes? (y/N): " GIT_CONFIRM
 if [[ ! "$GIT_CONFIRM" =~ ^[Yy]$ ]]; then
     echo "🛑 Git operations aborted. Files are copied but not committed."
     exit 1
 fi
 
 while true; do
-    read -p "📝 Enter your commit message: " COMMIT_MSG
+    read -p "\n📝 Enter your commit message: " COMMIT_MSG
     if [ -n "$COMMIT_MSG" ]; then
         break
     else
@@ -111,8 +111,13 @@ while true; do
 done
 
 echo -e "\n󱦟 Staging, Committing, and Pushing..."
+
+set -x
+
 git add .
 git commit -m "$COMMIT_MSG"
 git push origin main
+
+set +x
 
 echo -e "\n✅ Done! Changes are live on the remote repository."
