@@ -32,7 +32,7 @@
 * Clipboard: cliphist
 * Screenshot: hyprshot
 * Bluetooth Manager: blueman
-* Backup: timeshift
+* Backup: timeshift, Pika Backup
 * Authentication agent: hyprpolkitagent
 
 # Additional Configuration:
