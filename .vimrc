@@ -29,7 +29,7 @@ set ruler
 " Enable 24-bit colors
 " set termguicolors
 " Use molokai as default color scheme
-color molokai
+" color molokai
 " To get around problem with seemingly random characters appear in certain
 " teminals.
 set t_RV=
@@ -85,11 +85,11 @@ set termwinsize=10x0
 "let g:syntastic_loc_list_height = 4
 
 " vim-plug config
-call plug#begin()
-Plug 'neoclide/coc.nvim', {'branch': 'release'}
-call plug#end()
-
-source ~/.vim/coc-plugin.vim
+" call plug#begin()
+" Plug 'neoclide/coc.nvim', {'branch': 'release'}
+" call plug#end()
+" 
+" source ~/.vim/coc-plugin.vim
 
 "function CompileCode()
 "	vim.cmd(":w")
