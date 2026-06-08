@@ -95,7 +95,8 @@ fi
 echo -e "\n Current Git Status:"
 git status
 
-read -p "\n❓ Proceed with staging and committing these changes? (y/N): " GIT_CONFIRM
+echo -e "\n"
+read -p "❓ Proceed with staging and committing these changes? (y/N): " GIT_CONFIRM
 if [[ ! "$GIT_CONFIRM" =~ ^[Yy]$ ]]; then
     echo "🛑 Git operations aborted. Files are copied but not committed."
     exit 1

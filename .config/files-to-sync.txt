@@ -1,0 +1,11 @@
+.bashrc
+.vim/
+.vimrc
+.config/alacritty/
+.config/dunst/
+.config/fcitx5/
+.config/hypr/
+.config/nvim/
+.config/swaylock/
+.config/waybar/
+.config/files-to-sync.txt
