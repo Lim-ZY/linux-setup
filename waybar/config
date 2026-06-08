@@ -9,7 +9,7 @@
         "custom/separator",
         "custom/dunst",
         "custom/separator",
-	      "hyprland/window"
+	    "hyprland/window"
     ],
 
     "modules-center": [
@@ -19,11 +19,11 @@
     "modules-right": [
         "idle_inhibitor",
         "custom/separator",
-        "pulseaudio",
+        "group/audio",
         "custom/separator",
         "battery",
         "custom/separator",
-	      "group/hardware",
+	    "group/hardware",
         "custom/separator",
         "network",
         "custom/separator",
@@ -119,17 +119,17 @@
     },
 
     "group/hardware": {
-	"orientation": "inherit",
-	"drawer": {
-	    "transition-duration": 500,
-	    "children-class": "not-memory",
-	    "transition-left-to-right": false
-	},
-	"modules": [
+	    "orientation": "inherit",
+	    "drawer": {
+	        "transition-duration": 500,
+	        "children-class": "not-memory",
+	        "transition-left-to-right": false
+	    },
+	    "modules": [
             "memory",
             "cpu",
             "temperature"
-	]
+	    ]
     },
 
     "cpu": {
@@ -177,6 +177,19 @@
         "interval": 1
     },
 
+    "group/audio": {
+	    "orientation": "inherit",
+	    "drawer": {
+	        "transition-duration": 500,
+	        "children-class": "not-memory",
+	        "transition-left-to-right": false
+	    },
+	    "modules": [
+            "pulseaudio",
+            "bluetooth"
+	    ]
+    },
+
     "pulseaudio": {
         "format": "{volume}% {icon}",
         "format-bluetooth": "{volume}%  {format_source}",
@@ -197,6 +210,15 @@
 	    ]
         },
         "on-click": "pavucontrol"
+    },
+
+    "bluetooth": {
+        "format": "{status}",
+        "format-off": "",
+        "format-on": "",
+        "format-disabled": "",
+        "format-connected-battery": "{device_battery_percentage}% 󰥈",
+        "on-click": "blueman"
     },
 
     "tray": {

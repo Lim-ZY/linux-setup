@@ -34,6 +34,7 @@
 * Bluetooth Manager: blueman
 * Backup: timeshift, Pika Backup
 * Authentication agent: hyprpolkitagent
+* Audio: pipewire and pavucontrol
 
 # Additional Configuration:
 1. Mount Windows NTFS partition permanently
