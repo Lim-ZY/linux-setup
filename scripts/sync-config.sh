@@ -70,6 +70,7 @@ else
     echo "---------------------------------------------------"
 fi
 
+echo -e "\n"
 read -p "❓ Proceed with copying these files? (y/N): " COPY_CONFIRM
 if [[ ! "$COPY_CONFIRM" =~ ^[Yy]$ ]]; then
     echo "🛑 Sync aborted by user."
@@ -103,7 +104,8 @@ if [[ ! "$GIT_CONFIRM" =~ ^[Yy]$ ]]; then
 fi
 
 while true; do
-    read -p "\n📝 Enter your commit message: " COMMIT_MSG
+    echo -e "\n"
+    read -p "📝 Enter your commit message: " COMMIT_MSG
     if [ -n "$COMMIT_MSG" ]; then
         break
     else
