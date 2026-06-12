@@ -40,4 +40,5 @@
 1. Mount Windows NTFS partition permanently
    * Install `ntfs-3g`
    * Use `/etc/fstab` to mount partition permanently to a directory in Linux
-2. Use `Timeshift` to backup system configurations to external drive
+2. Use `Timeshift` to backup system configurations to external drive (backup to NAS is not supported)
+3. Use `Pika Backup` to backup user configurations and data to external drive and NAS if possible.
