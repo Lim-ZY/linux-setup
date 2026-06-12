@@ -26,6 +26,9 @@ export PROMPT_DIRTRIM=2
 alias ls='ls --color=auto'
 alias ll='ls -alF'
 alias grep='grep --color=auto'
+alias ga='git add .'
+alias gs='git status'
+
 PS1='[\u@\h \w]\$ '
 
 mkcd()
