@@ -132,6 +132,11 @@ button:hover {
     background: orange;
 }
 
+#bluetooth.connected {
+    color: green;
+    margin-left: 4px;
+}
+
 #network {
     margin-right: 8px;
 }
