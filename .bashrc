@@ -29,6 +29,7 @@ alias grep='grep --color=auto'
 alias ga='git add .'
 alias gs='git status'
 alias gc='git commit -m '
+alias socvpn="sudo openfortivpn webvpn.comp.nus.edu.sg --saml-login --set-dns=1 --use-resolvconf=1"
 
 PS1='[\u@\h \w]\$ '
 
