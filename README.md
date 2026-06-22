@@ -30,6 +30,7 @@
 * Wallpaper: hyprpaper
   * Standardised wallpaper for all displays
 * Clipboard: cliphist
+* File Manager: thunar
 * Screenshot: hyprshot
 * Bluetooth Manager: blueman
 * Backup: timeshift, Pika Backup

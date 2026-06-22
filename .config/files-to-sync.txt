@@ -9,3 +9,4 @@
 .config/swaylock/
 .config/waybar/
 .config/files-to-sync.txt
+.config/mimeapps.list
