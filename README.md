@@ -39,6 +39,7 @@
 * VPN: Cisco Secure Client (`cisco-secure-client-linux64-5.1.8.122-predeploy-k9.tar.gz`) and `openfortivpn` (replacement for Forticlient VPN Only)
   * Cisco Secure Client might need `libxml2-legacy` and `webkit2gtk-4.1`
   * `openfortivpn` might need to enable `systemd-resolved.service` and soft link `/run/systemd/resolve/stub-resolv.conf` to `/etc/resolv.conf`
+* Power Manager: auto-cpufreq
 
 # Additional Configuration:
 1. Mount Windows NTFS partition permanently
