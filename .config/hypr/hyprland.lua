@@ -90,7 +90,7 @@ hl.config({
 		-- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
 		allow_tearing = false,
 
-		layout = "scrolling",
+		layout = "dwindle",
 	},
 
 	decoration = {
@@ -271,7 +271,7 @@ hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "down" }))
 
 -- Swap window positions
-hl.bind(mainMod .. " + SHIFT + j", hl.dsp.layout("swapcol r"))
+hl.bind(mainMod .. " + SHIFT + j", hl.dsp.layout("swapsplit"))
 
 -- Group windows like tabs
 hl.bind(mainMod .. " + G", hl.dsp.group.toggle())
