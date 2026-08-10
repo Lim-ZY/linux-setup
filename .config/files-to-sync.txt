@@ -8,5 +8,6 @@
 .config/nvim/
 .config/swaylock/
 .config/waybar/
+.config/kitty/
 .config/files-to-sync.txt
 .config/mimeapps.list

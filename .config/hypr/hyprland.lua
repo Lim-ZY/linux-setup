@@ -15,7 +15,7 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal = "alacritty"
+local terminal = "kitty"
 local fileManager = "thunar"
 local menu = "hyprlauncher"
 
