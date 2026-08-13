@@ -41,9 +41,10 @@
             "service": "󰒓",
             "media": "󰎈"
         },
-	      "persistent-workspaces": {
-	          "*": [1, 2]
-	      }
+	    "persistent-workspaces": {
+	        "*": [1, 2]
+	    },
+        "show-special": true
     },
 
     "hyprland/window": {

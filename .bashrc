@@ -30,10 +30,20 @@ alias ga='git add .'
 alias gs='git status'
 alias gc='git commit -m '
 alias socvpn="sudo openfortivpn webvpn.comp.nus.edu.sg --saml-login --set-dns=1 --use-resolvconf=1"
+alias whisper-cli="~/whisper.cpp/build/bin/whisper-cli"
 
 PS1='[\u@\h \w]\$ '
 
 mkcd()
 {
     mkdir "$1" && cd "$1";
+}
+
+y()
+{
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+	command rm -f -- "$tmp"
 }
