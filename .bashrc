@@ -29,8 +29,11 @@ alias grep='grep --color=auto'
 alias ga='git add .'
 alias gs='git status'
 alias gc='git commit -m '
-alias socvpn="sudo openfortivpn webvpn.comp.nus.edu.sg --saml-login --set-dns=1 --use-resolvconf=1"
+# alias socvpn="sudo openfortivpn webvpn.comp.nus.edu.sg --saml-login --set-dns=1 --use-resolvconf=1"
 alias whisper-cli="~/whisper.cpp/build/bin/whisper-cli"
+alias cdn='cd ~/Documents/NUS/Y3S2\ \(ATAP\)/'
+alias sshsoc="ssh -J lim-zy@sjump.comp.nus.edu.sg lim-zy@xlogin.comp.nus.edu.sg"
+alias ssh3210="ssh -J lim-zy@sjump.comp.nus.edu.sg e1398962@soctf-pdc-025.comp.nus.edu.sg"
 
 PS1='[\u@\h \w]\$ '
 
@@ -47,3 +50,9 @@ y()
 	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
 	command rm -f -- "$tmp"
 }
+
+export NVM_DIR="$HOME/.config/nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export PATH="/home/klzy/go/bin:/home/klzy/.local/bin:$PATH"
+

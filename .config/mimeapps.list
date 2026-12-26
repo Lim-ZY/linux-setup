@@ -4,6 +4,8 @@ application/pdf=zathura.desktop;
 [Default Applications]
 application/pdf=zathura.desktop;
 text/html=helium.desktop
+image/jpeg=helium.desktop
+image/png=helium.desktop
 x-scheme-handler/about=helium.desktop
 x-scheme-handler/http=helium.desktop
 x-scheme-handler/https=helium.desktop
@@ -17,3 +19,7 @@ application/msword=onlyoffice-desktopeditors.desktop
 application/msword-template=onlyoffice-desktopeditors.desktop
 application/vnd.ms-excel=onlyoffice-desktopeditors.desktop
 x-scheme-handler/notion=notion.desktop
+x-scheme-handler/codex=chatgpt.desktop
+x-scheme-handler/jetbrains=jetbrainsd.desktop
+x-scheme-handler/kiro=kiro-url-handler.desktop
+x-scheme-handler/postman=Postman.desktop

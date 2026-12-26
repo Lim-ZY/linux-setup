@@ -7,8 +7,6 @@
     "modules-left": [
         "hyprland/workspaces",
         "custom/separator",
-        "custom/dunst",
-        "custom/separator",
 	    "hyprland/window"
     ],
 
@@ -17,8 +15,6 @@
     ],
 
     "modules-right": [
-        "idle_inhibitor",
-        "custom/separator",
         "group/audio",
         "custom/separator",
         "battery",
@@ -26,6 +22,8 @@
 	    "group/hardware",
         "custom/separator",
         "network",
+        "custom/separator",
+        "custom/dunst",
         "custom/separator",
         "tray"
     ],
@@ -79,16 +77,6 @@
         "interval": 1,
         "max-length": 50,
         "tooltip": true
-    },
-
-    "idle_inhibitor": {
-        "format": "{icon}",
-        "format-icons": {
-            "activated": "󰅶",
-            "deactivated": "󰾪"
-        },
-        "tooltip-format-activated": "idle inhibitor: on",
-        "tooltip-format-deactivated": "idle inhibitor: off"
     },
 
     "clock": {

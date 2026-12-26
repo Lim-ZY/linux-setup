@@ -10,6 +10,12 @@ hl.monitor({
 	scale = "1.25",
 })
 
+hl.config({
+	xwayland = {
+		force_zero_scaling = true,
+	},
+})
+
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
@@ -36,6 +42,8 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
 	hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
 	hl.exec_cmd("systemctl --user enable --now hyprpolkitagent.service")
+	hl.exec_cmd("hyprsunset")
+	-- hl.exec_cmd("awww-daemon")
 end)
 
 -------------------------------
@@ -48,6 +56,8 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "kde")
 hl.env("QT_IM_MODULE", "fcitx")
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+hl.env("HYPRSHOT_DIR", "Pictures/Screenshots/")
 
 -----------------------
 ----- PERMISSIONS -----
@@ -149,6 +159,11 @@ hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "al
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
 
+hl.layer_rule({
+	match = { namespace = "notifications" },
+	animation = "popin",
+})
+
 -- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 -- "Smart gaps" / "No gaps when only"
 -- uncomment all if you wish to use that.
@@ -245,7 +260,7 @@ hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(terminal))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(
-	mainMod .. " + M",
+	mainMod .. " + Escape",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 )
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
@@ -257,12 +272,23 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("~/.config/hypr/scripts/launch-solanu
 -- Refresh waybar
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("killall -SIGUSR2 waybar"))
 
+-- Open dunst context for actions
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("dunstctl context"))
+hl.bind(
+	mainMod .. " + ALT + N",
+	hl.dsp.exec_cmd("bash " .. os.getenv("HOME") .. "/.config/hypr/scripts/dunst-history-wofi.sh")
+)
+
 -- Screenshot a monitor
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("hyprshot -m output --clipboard-only"))
 -- Screenshot a region
 hl.bind(mainMod .. " + SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
 -- Screenshot a window
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m window --clipboard-only"))
+-- Screenshot a region (output to ~/Pictures/Screenshots/)
+hl.bind(mainMod .. " + ALT + PRINT", hl.dsp.exec_cmd("hyprshot -m region"))
+-- Screenshot a window (output to ~/Pictures/Screenshots/)
+hl.bind("ALT + PRINT", hl.dsp.exec_cmd("hyprshot -m window"))
 
 -- Move focus with mainMod + vim navigation (h, j, k, l)
 hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
@@ -287,11 +313,11 @@ for i = 1, 10 do
 end
 
 -- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + A", hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.window.move({ workspace = "special:magic" }))
 
-hl.bind(mainMod .. " + N", hl.dsp.workspace.toggle_special("notion"))
-hl.bind(mainMod .. " + SHIFT + N", hl.dsp.window.move({ workspace = "special:notion" }))
+hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("stable"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:stable" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -316,7 +342,7 @@ hl.bind(mainMod .. " + ALT + L", hl.dsp.window.resize({ x = 10, y = 0, relative 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind(
 	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+	hl.dsp.exec_cmd("wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"),
 	{ locked = true, repeating = true }
 )
 hl.bind(
@@ -356,6 +382,34 @@ hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("swaylock & systemctl suspend"))
 
 -- Lock screen
 hl.bind(mainMod .. " + END", hl.dsp.exec_cmd("swaylock"))
+
+-- Cursor Zoom
+local zoom_level = 1.0
+
+-- Static zoom toggle
+hl.bind(mainMod .. " + equal", function()
+	zoom_level = 2.0
+	hl.config({ cursor = { zoom_factor = zoom_level } })
+end)
+
+hl.bind("SUPER + minus", function()
+	zoom_level = 1.0
+	hl.config({ cursor = { zoom_factor = zoom_level } })
+end)
+
+-- Dynamic smooth scrolling
+hl.bind("SUPER + SHIFT + mouse_up", function()
+	zoom_level = zoom_level + 0.25
+	hl.config({ cursor = { zoom_factor = zoom_level } })
+end)
+
+hl.bind("SUPER + SHIFT + mouse_down", function()
+	zoom_level = zoom_level - 0.25
+	if zoom_level < 1.0 then
+		zoom_level = 1.0
+	end
+	hl.config({ cursor = { zoom_factor = zoom_level } })
+end)
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
